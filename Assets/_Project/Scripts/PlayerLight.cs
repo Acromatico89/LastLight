@@ -42,4 +42,14 @@ public class PlayerLight : MonoBehaviour
         float percent = currentLight / maxLight;
         light2D.pointLightOuterRadius = Mathf.Lerp(minRadius, maxRadius, percent);
     }
+    // Adds light, but never more than the maximum
+    public void AddLight(float amount)
+    {
+        if (hasEnded) return;
+        currentLight += amount;
+        if (currentLight > maxLight)
+        {
+            currentLight = maxLight;
+        }
+    }
 }
