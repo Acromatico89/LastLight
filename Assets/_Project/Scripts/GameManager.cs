@@ -41,7 +41,22 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        SaveBestScore();
         EndGame(true);
+    }
+    // Saves the score if it is a new record
+    void SaveBestScore()
+    {
+        int score = Mathf.RoundToInt(playerLight.CurrentLight);
+        int bestScore = PlayerPrefs.GetInt("BestScore", 0);
+
+        if (score > bestScore)
+        {
+            PlayerPrefs.SetInt("BestScore", score);
+            PlayerPrefs.Save();
+        }
+
+        Debug.Log("Score: " + score + ", old best: " + bestScore);
     }
     void AddCrystal()
     {

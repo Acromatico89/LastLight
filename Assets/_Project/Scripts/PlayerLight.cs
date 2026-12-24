@@ -13,6 +13,7 @@ public class PlayerLight : MonoBehaviour
     public event Action LightEnded;
     public event Action<float> LightChanged;
     private bool hasEnded = false;
+    public float CurrentLight => currentLight;
 
     void Awake()
     {
