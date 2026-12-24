@@ -1,5 +1,6 @@
+using System;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 // Manages the state of the game
 public class GameManager : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int crystalsNeeded = 5;
     private int crystalsCollected = 0;
     private bool isGameOver = false;
+    public event Action<int, int> CrystalsChanged;
+    public event Action<bool> GameEnded;
 
     void OnEnable()
     {
@@ -23,8 +26,7 @@ public class GameManager : MonoBehaviour
     void LoseGame()
     {
         if (isGameOver) return;
-        isGameOver = true;
-        Debug.Log("You lost");
+        EndGame(false);
     }
 
 // Called by the gate when the player reaches it
@@ -38,13 +40,26 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        isGameOver = true;
-        Debug.Log("You won");
+        EndGame(true);
     }
     void AddCrystal()
     {
         crystalsCollected += 1;
 
-        Debug.Log("Crystals: " + crystalsCollected + "/" + crystalsNeeded);
+        CrystalsChanged?.Invoke(crystalsCollected, crystalsNeeded);
+    }
+    // Stops the game and announces the result
+    void EndGame(bool hasWon)
+    {
+        isGameOver = true;
+        Time.timeScale = 0f;
+        GameEnded?.Invoke(hasWon);
+    }
+
+// Called by the play again button
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

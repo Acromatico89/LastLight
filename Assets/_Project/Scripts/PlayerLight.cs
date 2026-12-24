@@ -11,6 +11,7 @@ public class PlayerLight : MonoBehaviour
 
     private Light2D light2D;
     public event Action LightEnded;
+    public event Action<float> LightChanged;
     private bool hasEnded = false;
 
     void Awake()
@@ -41,6 +42,7 @@ public class PlayerLight : MonoBehaviour
     {
         float percent = currentLight / maxLight;
         light2D.pointLightOuterRadius = Mathf.Lerp(minRadius, maxRadius, percent);
+        LightChanged?.Invoke(percent);
     }
     // Adds light, but never more than the maximum
     public void AddLight(float amount)
