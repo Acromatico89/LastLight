@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     private bool isGameOver = false;
     public event Action<int, int> CrystalsChanged;
     public event Action<bool> GameEnded;
+    public bool IsGameOver => isGameOver;
 
     void OnEnable()
     {

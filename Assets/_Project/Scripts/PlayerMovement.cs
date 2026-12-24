@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         movement = movement.normalized;
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             TryDash();
+        if (Time.timeScale == 0f) return;
     }
 
     void FixedUpdate()

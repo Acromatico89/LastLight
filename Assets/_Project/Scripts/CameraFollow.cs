@@ -4,6 +4,7 @@ using UnityEngine;
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform target;
+    [SerializeField] private float smoothSpeed = 5f;
 
     void LateUpdate()
     {
@@ -11,6 +12,6 @@ public class CameraFollow : MonoBehaviour
 
         Vector3 newPosition = target.position;
         newPosition.z = transform.position.z;
-        transform.position = newPosition;
+        transform.position = Vector3.Lerp(transform.position, newPosition, smoothSpeed * Time.deltaTime);
     }
 }
