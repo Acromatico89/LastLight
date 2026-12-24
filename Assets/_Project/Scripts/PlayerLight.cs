@@ -52,4 +52,12 @@ public class PlayerLight : MonoBehaviour
             currentLight = maxLight;
         }
     }
+    // Removes light when an enemy hits the player
+    public void RemoveLight(float amount)
+    {
+        if (hasEnded) return;
+
+        currentLight -= amount;
+    }
+
 }

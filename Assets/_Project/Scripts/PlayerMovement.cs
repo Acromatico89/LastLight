@@ -1,10 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using System.Collections;
 // Moves the player with WASD
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
+    [SerializeField] private float dashSpeed = 15f;
+    [SerializeField] private float dashDuration = 0.15f;
+    [SerializeField] private float dashCooldown = 0.7f;
+    [SerializeField] private float dashCost = 2f;
+
+    private PlayerLight playerLight;
+    private float nextDashTime = 0f;
 
     private Rigidbody2D rb;
     private Vector2 movement;
@@ -12,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerLight = GetComponentInChildren<PlayerLight>();
     }
 
     void Update()
@@ -24,10 +32,29 @@ public class PlayerMovement : MonoBehaviour
         movement += Keyboard.current.wKey.value * Vector2.up;
         movement += Keyboard.current.sKey.value * Vector2.down;
         movement = movement.normalized;
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            TryDash();
     }
 
     void FixedUpdate()
     {
         rb.MovePosition(rb.position +  movement * speed * Time.fixedDeltaTime);
+    }
+    void TryDash()
+    {
+        if (movement == Vector2.zero) return;
+        if (Time.time < nextDashTime) return;
+        nextDashTime = Time.time + dashCooldown;
+    
+        playerLight.RemoveLight(dashCost);
+        StartCoroutine(Dash());
+    }
+    
+    IEnumerator Dash()
+    {
+        float normalSpeed = speed;
+        speed = dashSpeed;
+        yield return new WaitForSeconds(dashDuration);
+        speed = normalSpeed;
     }
 }
