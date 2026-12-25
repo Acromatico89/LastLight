@@ -528,6 +528,7 @@ GameObject:
   - component: {fileID: 245487093}
   - component: {fileID: 245487092}
   - component: {fileID: 245487097}
+  - component: {fileID: 245487098}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -690,6 +691,28 @@ MonoBehaviour:
   dashDuration: 0.15
   dashCooldown: 0.7
   dashCost: 2
+--- !u!95 &245487098
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245487091}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 98bb534149ea943479a09f230c416939, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &266261774
 PrefabInstance:
   m_ObjectHideFlags: 0

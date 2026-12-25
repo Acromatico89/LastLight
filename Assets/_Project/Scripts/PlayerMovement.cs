@@ -14,11 +14,13 @@ public class PlayerMovement : MonoBehaviour
     private float nextDashTime = 0f;
 
     private Rigidbody2D rb;
+    private Animator animator;
     private Vector2 movement;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = gameObject.GetComponent<Animator>();
         playerLight = GetComponentInChildren<PlayerLight>();
     }
 
@@ -26,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     {
         movement = Vector2.zero;
         if (Keyboard.current == null) return;
+        if (Time.timeScale == 0f) return;
 
         movement += Keyboard.current.dKey.value * Vector2.right;
         movement += Keyboard.current.aKey.value * Vector2.left;
@@ -34,7 +37,20 @@ public class PlayerMovement : MonoBehaviour
         movement = movement.normalized;
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             TryDash();
-        if (Time.timeScale == 0f) return;
+        UpdateAnimation();
+    }
+    // Faces the walking direction and stops when standing
+    void UpdateAnimation()
+    {
+        if (movement == Vector2.zero)
+        {
+            animator.speed = 0f;
+            return;
+        }
+
+        animator.speed = 1f;
+        animator.SetFloat("MoveX", movement.x);
+        animator.SetFloat("MoveY", movement.y);
     }
 
     void FixedUpdate()
