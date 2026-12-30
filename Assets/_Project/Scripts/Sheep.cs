@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// A sheep that follows the player while it is inside the light
+// A sheep that follows the player in the light and wanders in the dark
 public class Sheep : MonoBehaviour
 {
     [SerializeField] private float speed = 4.5f;
@@ -9,22 +9,26 @@ public class Sheep : MonoBehaviour
     [SerializeField] private float wanderTime = 2f;
     [SerializeField] private float maxHealth = 10f;
 
-    private float currentHealth;
-    private bool isDead = false;
-
     public static event System.Action Died;
     public event System.Action<float> HealthChanged;
+
+    private float currentHealth;
+    private bool isDead = false;
 
     private Vector2 wanderDirection;
     private float nextWanderTime = 0f;
 
     private Rigidbody2D rb;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
     private Transform player;
     private PlayerLight playerLight;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         currentHealth = maxHealth;
     }
 
@@ -37,6 +41,7 @@ public class Sheep : MonoBehaviour
     void FixedUpdate()
     {
         rb.linearVelocity = Vector2.zero;
+        animator.speed = 1f;
 
         float distance = Vector2.Distance(rb.position, player.position);
         if (distance > playerLight.CurrentRadius)
@@ -44,10 +49,17 @@ public class Sheep : MonoBehaviour
             Wander();
             return;
         }
-        if (distance <= stopDistance) return;
+        if (distance <= stopDistance)
+        {
+            animator.speed = 0f;
+            return;
+        }
+
+        Face(player.position.x - rb.position.x);
         Vector2 newPosition = Vector2.MoveTowards(rb.position, player.position, speed * Time.fixedDeltaTime);
         rb.MovePosition(newPosition);
     }
+
     // Walks slowly away from the player in the dark
     void Wander()
     {
@@ -58,8 +70,16 @@ public class Sheep : MonoBehaviour
             wanderDirection = (away + Random.insideUnitCircle).normalized;
         }
 
-        rb.MovePosition(rb.position +  wanderDirection * wanderSpeed * Time.fixedDeltaTime);
+        Face(wanderDirection.x);
+        rb.MovePosition(rb.position + wanderDirection * wanderSpeed * Time.fixedDeltaTime);
     }
+
+    // Turns the sheep to its walking direction
+    void Face(float directionX)
+    {
+        spriteRenderer.flipX = directionX < 0;
+    }
+
     // Called by an enemy that hits the sheep
     public void TakeDamage(float amount)
     {
@@ -67,14 +87,14 @@ public class Sheep : MonoBehaviour
 
         currentHealth -= amount;
         HealthChanged?.Invoke(currentHealth / maxHealth);
-        if(currentHealth > 0) return;
+        if (currentHealth > 0) return;
 
         isDead = true;
         Died?.Invoke();
         Destroy(gameObject);
     }
 
-// Only for testing, until there is a hyena
+    // Only for testing, until there is a wolf
     [ContextMenu("Test Hit")]
     void TestHit()
     {
