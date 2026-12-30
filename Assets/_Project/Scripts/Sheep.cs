@@ -12,6 +12,7 @@ public class Sheep : MonoBehaviour
     public static event System.Action Died;
     public static event System.Action Joined;
     public event System.Action<float> HealthChanged;
+    public bool IsInLight => Vector2.Distance(rb.position, player.position) <= playerLight.CurrentRadius;
 
     private float currentHealth;
     private bool isDead = false;

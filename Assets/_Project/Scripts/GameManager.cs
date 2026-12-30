@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int crystalsNeeded = 5;
     private int crystalsCollected = 0;
     [SerializeField] private int maxDeadSheep = 3;
+    [SerializeField] private int sheepNeeded = 3;
     private int sheepAlive = 0;
     private int sheepDead = 0;
     public event Action<int> SheepChanged;
@@ -49,8 +50,29 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (CountSheepInLight() < sheepNeeded)
+        {
+            Debug.Log("Not enough sheep");
+            return;
+        }
+
         SaveBestScore();
         EndGame(true);
+    }
+    // Counts the sheep that are with the player
+    int CountSheepInLight()
+    {
+        int count = 0;
+    
+        foreach (Sheep sheep in FindObjectsByType<Sheep>(FindObjectsSortMode.None))
+        {
+            if (sheep.IsInLight)
+            {
+                count += 1;
+            }
+        }
+    
+        return count;
     }
     // Saves the score if it is a new record
     void SaveBestScore()
