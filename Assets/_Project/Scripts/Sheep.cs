@@ -7,6 +7,12 @@ public class Sheep : MonoBehaviour
     [SerializeField] private float stopDistance = 1.2f;
     [SerializeField] private float wanderSpeed = 1f;
     [SerializeField] private float wanderTime = 2f;
+    [SerializeField] private float maxHealth = 10f;
+
+    private float currentHealth;
+    private bool isDead = false;
+
+    public static event System.Action Died;
 
     private Vector2 wanderDirection;
     private float nextWanderTime = 0f;
@@ -18,6 +24,7 @@ public class Sheep : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        currentHealth = maxHealth;
     }
 
     void Start()
@@ -51,5 +58,24 @@ public class Sheep : MonoBehaviour
         }
 
         rb.MovePosition(rb.position +  wanderDirection * wanderSpeed * Time.fixedDeltaTime);
+    }
+    // Called by an enemy that hits the sheep
+    public void TakeDamage(float amount)
+    {
+        if (isDead) return;
+
+        currentHealth -= amount;
+        if(currentHealth > 0) return;
+
+        isDead = true;
+        Died?.Invoke();
+        Destroy(gameObject);
+    }
+
+// Only for testing, until there is a hyena
+    [ContextMenu("Test Hit")]
+    void TestHit()
+    {
+        TakeDamage(3f);
     }
 }
