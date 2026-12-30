@@ -13,6 +13,7 @@ public class Sheep : MonoBehaviour
     private bool isDead = false;
 
     public static event System.Action Died;
+    public event System.Action<float> HealthChanged;
 
     private Vector2 wanderDirection;
     private float nextWanderTime = 0f;
@@ -65,6 +66,7 @@ public class Sheep : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= amount;
+        HealthChanged?.Invoke(currentHealth / maxHealth);
         if(currentHealth > 0) return;
 
         isDead = true;
