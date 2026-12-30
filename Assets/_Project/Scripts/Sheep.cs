@@ -10,7 +10,9 @@ public class Sheep : MonoBehaviour
     [SerializeField] private float maxHealth = 6f;
 
     public static event System.Action Died;
+    public static event System.Action Joined;
     public event System.Action<float> HealthChanged;
+    public bool IsInLight => Vector2.Distance(rb.position, player.position) <= playerLight.CurrentRadius;
 
     private float currentHealth;
     private bool isDead = false;
@@ -36,6 +38,7 @@ public class Sheep : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         playerLight = player.GetComponentInChildren<PlayerLight>();
+        Joined?.Invoke();
     }
 
     void FixedUpdate()
