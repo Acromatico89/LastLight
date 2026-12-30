@@ -14,6 +14,7 @@ public class PlayerLight : MonoBehaviour
     public event Action<float> LightChanged;
     private bool hasEnded = false;
     public float CurrentLight => currentLight;
+    public float CurrentRadius => light2D.pointLightOuterRadius;
 
     void Awake()
     {
