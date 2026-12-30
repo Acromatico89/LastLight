@@ -1033,21 +1033,28 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Your light is your life, and it is fading.
+  m_text: 'The night is falling, and your light is fading.
 
-    Collect 5 crystals and
-    reach the green gate.
+    Collect 5 crystals.
+    Each one brings a sheep.
 
-    Fireflies give you light. Enemies take it away.
+    Bring 3 sheep in your light to the green gate.
 
+    Sheep
+    get lost in the dark. Lose 3 and the night wins.
 
+    Fireflies and crates give
+    light. Forest monsters take it.
 
-    WASD
-    - Move
+    Protect your sheep from the wolves with
+    your staff.
 
-    Space - Dash (costs light)
+    
 
-    Esc - Pause'
+    WASD - Move        Space - Dash (2 light)
+
+    E -
+    Staff (4 light)        Esc - Pause'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1074,8 +1081,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

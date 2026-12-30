@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     private bool isGameOver = false;
     public event Action<int, int> CrystalsChanged;
     public event Action<bool> GameEnded;
+    public event Action<string> GateLocked;
     public bool IsGameOver => isGameOver;
 
     void OnEnable()
@@ -46,13 +47,13 @@ public class GameManager : MonoBehaviour
 
         if (crystalsCollected < crystalsNeeded)
         {
-            Debug.Log("The gate is locked");
+            GateLocked?.Invoke("Collect " + crystalsNeeded + " crystals first");
             return;
         }
 
         if (CountSheepInLight() < sheepNeeded)
         {
-            Debug.Log("Not enough sheep");
+            GateLocked?.Invoke("Bring " + sheepNeeded + " sheep into the light");
             return;
         }
 
