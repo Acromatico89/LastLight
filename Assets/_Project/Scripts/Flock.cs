@@ -6,6 +6,8 @@ public class Flock : MonoBehaviour
     [SerializeField] private GameObject sheepPrefab;
     [SerializeField] private Transform player;
 
+    public static event System.Action SheepAdded;   // ← زيد
+
     void OnEnable()
     {
         Crystal.Collected += AddSheep;
@@ -19,5 +21,6 @@ public class Flock : MonoBehaviour
     void AddSheep()
     {
         Instantiate(sheepPrefab, player.position, Quaternion.identity);
+        SheepAdded?.Invoke();                        // ← زيد
     }
 }

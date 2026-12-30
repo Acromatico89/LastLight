@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5970314802519585930}
   m_Layer: 0
   m_Name: Sheep
-  m_TagString: Untagged
+  m_TagString: sheep
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -208,6 +208,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3489929990559842137}
   - component: {fileID: 5330420951260701750}
+  - component: {fileID: 4889929372119601073}
   m_Layer: 0
   m_Name: HealthBar
   m_TagString: Untagged
@@ -289,3 +290,16 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &4889929372119601073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6688678569082887770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23e7965e0ba86fe469d1d5446c55c178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  sheep: {fileID: 7655616278379163992}

@@ -7,7 +7,7 @@ public class Sheep : MonoBehaviour
     [SerializeField] private float stopDistance = 1.2f;
     [SerializeField] private float wanderSpeed = 1f;
     [SerializeField] private float wanderTime = 2f;
-    [SerializeField] private float maxHealth = 10f;
+    [SerializeField] private float maxHealth = 6f;
 
     public static event System.Action Died;
     public event System.Action<float> HealthChanged;
