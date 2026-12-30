@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5208070166311448670}
   - component: {fileID: 3489968813660533442}
   - component: {fileID: 5265960403178026282}
+  - component: {fileID: -7862959455774173278}
   m_Layer: 0
   m_Name: wolf
   m_TagString: wolf
@@ -271,3 +272,18 @@ MonoBehaviour:
   biteDamage: 1
   biteCooldown: 1
   searchInterval: 0.5
+--- !u!114 &-7862959455774173278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8646786736107868642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb6c109711e5dd4983db59f833abbb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 3
+  flashTime: 0.1
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
