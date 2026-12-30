@@ -10,6 +10,7 @@ public class Sheep : MonoBehaviour
     [SerializeField] private float maxHealth = 10f;
 
     public static event System.Action Died;
+    public static event System.Action Joined;
     public event System.Action<float> HealthChanged;
 
     private float currentHealth;
@@ -36,6 +37,7 @@ public class Sheep : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         playerLight = player.GetComponentInChildren<PlayerLight>();
+        Joined?.Invoke();
     }
 
     void FixedUpdate()

@@ -7,6 +7,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerLight playerLight;
     [SerializeField] private int crystalsNeeded = 5;
     private int crystalsCollected = 0;
+    [SerializeField] private int maxDeadSheep = 3;
+    private int sheepAlive = 0;
+    private int sheepDead = 0;
+    public event Action<int> SheepChanged;
     private bool isGameOver = false;
     public event Action<int, int> CrystalsChanged;
     public event Action<bool> GameEnded;
@@ -16,12 +20,16 @@ public class GameManager : MonoBehaviour
     {
         playerLight.LightEnded += LoseGame;
         Crystal.Collected += AddCrystal;
+        Sheep.Joined += AddSheep;
+        Sheep.Died += LoseSheep;
     }
 
     void OnDisable()
     {
         playerLight.LightEnded -= LoseGame;
         Crystal.Collected -= AddCrystal;
+        Sheep.Joined -= AddSheep;
+        Sheep.Died -= LoseSheep;
     }
 
     void LoseGame()
@@ -63,6 +71,24 @@ public class GameManager : MonoBehaviour
         crystalsCollected += 1;
 
         CrystalsChanged?.Invoke(crystalsCollected, crystalsNeeded);
+    }
+    // Called when a new sheep joins the flock
+    void AddSheep()
+    {
+        sheepAlive += 1;
+        SheepChanged?.Invoke(sheepAlive);
+    }
+
+// Called when a sheep dies
+    void LoseSheep()
+    {
+        sheepAlive -= 1;
+        sheepDead += 1;
+        SheepChanged?.Invoke(sheepAlive);
+        if (sheepDead >= maxDeadSheep)
+        {
+            LoseGame();
+        }
     }
     // Stops the game and announces the result
     void EndGame(bool hasWon)

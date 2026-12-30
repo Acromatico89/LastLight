@@ -30,6 +30,6 @@ public class EndScreen : MonoBehaviour
         if (hasWon)
             resultText.text = "You won!";
         else
-            resultText.text = "The light is gone...";
+            resultText.text = "The night won...";
     }
 }
