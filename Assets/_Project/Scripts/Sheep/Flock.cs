@@ -4,6 +4,7 @@ using UnityEngine;
 public class Flock : MonoBehaviour
 {
     [SerializeField] private GameObject sheepPrefab;
+    [SerializeField] private GameObject summonEffect;
     [SerializeField] private Transform player;
 
     public static event System.Action SheepAdded;
@@ -20,6 +21,7 @@ public class Flock : MonoBehaviour
 
     void AddSheep()
     {
+        Instantiate(summonEffect, player.position, Quaternion.identity);
         Instantiate(sheepPrefab, player.position, Quaternion.identity);
         SheepAdded?.Invoke();
     }

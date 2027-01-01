@@ -3098,6 +3098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   sheepPrefab: {fileID: 1956116721422497588, guid: 287ec40ae845e5c45bc53a93291ff04d, type: 3}
+  summonEffect: {fileID: 4581940527804337314, guid: 3b5ec365116857045bde3cdadd55ca3c, type: 3}
   player: {fileID: 245487095}
 --- !u!4 &1057090310
 Transform:
